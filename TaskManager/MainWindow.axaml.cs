@@ -1,6 +1,8 @@
+using System;
 using Avalonia.Controls;
 using Avalonia.Input;
 using Avalonia.Interactivity;
+using TaskManager.Controls;
 using TaskManager.Models;
 
 namespace TaskManager;
@@ -12,7 +14,7 @@ public partial class MainWindow : Window
     public MainWindow()
     {
         InitializeComponent();
-        TasksListBox.ItemsSource = tasks.Items;
+        TasksItemsControl.ItemsSource = tasks.Items;
         UpdateCounter();
     }
 
@@ -29,31 +31,21 @@ public partial class MainWindow : Window
         }
     }
 
-    private void DoneButton_Click(object? sender, RoutedEventArgs e)
+    private void TaskCard_DoneClicked(object? sender, EventArgs e)
     {
-        if (TasksListBox.SelectedItem is TaskItem task)
+        if (sender is TaskCard card && card.DataContext is TaskItem task)
         {
             tasks.ToggleDone(task);
-            MessageText.Text = "";
             UpdateCounter();
-        }
-        else
-        {
-            MessageText.Text = "Спочатку виберіть завдання у списку.";
         }
     }
 
-    private void DeleteButton_Click(object? sender, RoutedEventArgs e)
+    private void TaskCard_DeleteClicked(object? sender, EventArgs e)
     {
-        if (TasksListBox.SelectedItem is TaskItem task)
+        if (sender is TaskCard card && card.DataContext is TaskItem task)
         {
             tasks.Remove(task);
-            MessageText.Text = "";
             UpdateCounter();
-        }
-        else
-        {
-            MessageText.Text = "Спочатку виберіть завдання у списку.";
         }
     }
 

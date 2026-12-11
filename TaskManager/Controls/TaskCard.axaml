@@ -1,0 +1,18 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:controls="using:TaskManager.Controls"
+             x:Class="TaskManager.Controls.TaskCard"
+             x:Name="Root">
+    <Border BorderBrush="LightGray" BorderThickness="1" CornerRadius="6" Padding="10" Margin="0,0,0,8">
+        <Grid ColumnDefinitions="*,Auto,Auto" ColumnSpacing="8">
+            <StackPanel Grid.Column="0" VerticalAlignment="Center">
+                <TextBlock Text="{Binding #Root.Title}" FontWeight="SemiBold" TextWrapping="Wrap" />
+                <TextBlock Name="StatusText" Text="Не виконано" Foreground="Gray" />
+            </StackPanel>
+            <controls:TaskActionButton Grid.Column="1" Text="Виконано" ButtonColor="SeaGreen"
+                                       Clicked="DoneButton_Clicked" />
+            <controls:TaskActionButton Grid.Column="2" Text="Видалити" ButtonColor="Firebrick"
+                                       Clicked="DeleteButton_Clicked" />
+        </Grid>
+    </Border>
+</UserControl>

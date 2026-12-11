@@ -1,0 +1,11 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             x:Class="TaskManager.Controls.TaskActionButton"
+             x:Name="Root">
+    <Button Content="{Binding #Root.Text}"
+            Background="{Binding #Root.ButtonColor}"
+            Foreground="White"
+            MinWidth="90"
+            HorizontalContentAlignment="Center"
+            Click="Button_Click" />
+</UserControl>

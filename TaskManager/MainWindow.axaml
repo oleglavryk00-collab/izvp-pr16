@@ -1,8 +1,9 @@
 <Window xmlns="https://github.com/avaloniaui"
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
         xmlns:models="using:TaskManager.Models"
+        xmlns:controls="using:TaskManager.Controls"
         x:Class="TaskManager.MainWindow"
-        Width="520" Height="460"
+        Width="560" Height="460"
         WindowStartupLocation="CenterScreen"
         Title="Менеджер завдань">
     <Grid RowDefinitions="Auto,Auto,*,Auto" Margin="16" RowSpacing="10">
@@ -15,22 +16,19 @@
 
         <TextBlock Name="MessageText" Grid.Row="1" Foreground="Firebrick" />
 
-        <ListBox Name="TasksListBox" Grid.Row="2">
-            <ListBox.ItemTemplate>
-                <DataTemplate x:DataType="models:TaskItem">
-                    <Grid ColumnDefinitions="*,Auto">
-                        <TextBlock Grid.Column="0" Text="{Binding Title}" TextWrapping="Wrap" />
-                        <TextBlock Grid.Column="1" Text="{Binding StatusText}" Margin="12,0,0,0" />
-                    </Grid>
-                </DataTemplate>
-            </ListBox.ItemTemplate>
-        </ListBox>
+        <ScrollViewer Grid.Row="2">
+            <ItemsControl Name="TasksItemsControl">
+                <ItemsControl.ItemTemplate>
+                    <DataTemplate x:DataType="models:TaskItem">
+                        <controls:TaskCard Title="{Binding Title}"
+                                           IsDone="{Binding IsDone}"
+                                           DoneClicked="TaskCard_DoneClicked"
+                                           DeleteClicked="TaskCard_DeleteClicked" />
+                    </DataTemplate>
+                </ItemsControl.ItemTemplate>
+            </ItemsControl>
+        </ScrollViewer>
 
-        <Grid Grid.Row="3" ColumnDefinitions="Auto,Auto,*" ColumnSpacing="8">
-            <Button Name="DoneButton" Grid.Column="0" Content="Виконано" Click="DoneButton_Click" />
-            <Button Name="DeleteButton" Grid.Column="1" Content="Видалити" Click="DeleteButton_Click" />
-            <TextBlock Name="CounterText" Grid.Column="2"
-                       HorizontalAlignment="Right" VerticalAlignment="Center" />
-        </Grid>
+        <TextBlock Name="CounterText" Grid.Row="3" HorizontalAlignment="Right" />
     </Grid>
 </Window>
